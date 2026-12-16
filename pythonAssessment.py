@@ -8,10 +8,10 @@ def get_words(text):
 def count_specific_word(text, search_word):
     if search_word.strip() == "":
         return 0
-    
-    pattern = r"\b" + re.escape(search_word) + r"\b"
-    matches = re.findall(pattern, text, re.IGNORECASE)
-    return len(matches)
+    else:
+        pattern = r"\b" + re.escape(search_word) + r"\b"
+        matches = re.findall(pattern, text, re.IGNORECASE)
+        return len(matches)
 
 
 def identify_most_common_word(text):
@@ -32,8 +32,10 @@ def calculate_average_word_length(text):
         return 0
 
     total_letters = 0
-    for word in words:
-        total_letters += len(word)
+    i = 0
+    while i < len(words):
+        total_letters += len(words[i])
+        i += 1
     return total_letters / len(words)
 
 
